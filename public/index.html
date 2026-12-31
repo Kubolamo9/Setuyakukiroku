@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>節約記録</title>
+<meta name="description" content="買わなかったもの、節約したものを記録する">
+<meta name="theme-color" content="#f3f5f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141714" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar">
+  <h1>節約記録</h1>
+  <nav aria-label="画面の切り替え">
+    <button type="button" data-view="log" aria-current="page">記録</button>
+    <button type="button" data-view="review">ふりかえり</button>
+  </nav>
+  <button type="button" id="open-settings" class="text">設定</button>
+</header>
+
+<main>
+  <section id="log">
+    <div class="month">
+      <button type="button" id="prev" aria-label="前の月">‹</button>
+      <h2 id="month"></h2>
+      <button type="button" id="next" aria-label="次の月">›</button>
+    </div>
+    <p id="month-total" class="hero"></p>
+    <p id="month-split" class="sub"></p>
+    <div id="goal" hidden>
+      <div class="track"><div class="fill" id="goal-fill"></div></div>
+      <p class="sub" id="goal-text"></p>
+    </div>
+    <div id="again" hidden>
+      <h3>今日もう一度</h3>
+      <div class="chips" id="again-list"></div>
+    </div>
+    <div id="list"></div>
+  </section>
+
+  <section id="review" hidden>
+    <h2>これまでの合計</h2>
+    <p id="all-total" class="hero"></p>
+    <p id="all-split" class="sub"></p>
+    <h3>直近6か月</h3>
+    <div id="by-month" class="rows"></div>
+    <h3>金額の大きさ別<small>直近6か月</small></h3>
+    <div id="by-size" class="rows"></div>
+    <h3>カテゴリ別<small>直近6か月</small></h3>
+    <div id="by-category" class="rows"></div>
+  </section>
+</main>
+
+<div class="dock"><button type="button" id="add" class="primary">記録する</button></div>
+<div id="toast" role="status"><span></span><button type="button" hidden>取り消す</button></div>
+
+<dialog id="editor" aria-labelledby="editor-title">
+  <form novalidate>
+    <h2 id="editor-title"></h2>
+    <div class="segment" role="radiogroup" aria-label="種類">
+      <label><input type="radio" name="kind" value="skip"><span>買わなかった</span></label>
+      <label><input type="radio" name="kind" value="save"><span>節約した</span></label>
+    </div>
+    <label class="field"><span>なにを</span><input name="name" maxlength="100" autocomplete="off" enterkeyhint="next"></label>
+    <div class="pair">
+      <label class="field"><span id="price-label"></span><input name="price" inputmode="numeric" autocomplete="off"></label>
+      <label class="field" id="paid-field"><span>実際に払った額</span><input name="paid" inputmode="numeric" autocomplete="off" placeholder="0"></label>
+    </div>
+    <p id="hint" class="sub" aria-live="polite"></p>
+    <fieldset><legend>カテゴリ</legend><div class="chips" id="categories"></div></fieldset>
+    <label class="field"><span>日付</span><input name="date" type="date"></label>
+    <label class="field"><span>理由・メモ（任意）</span><input name="memo" maxlength="500" autocomplete="off"></label>
+    <p id="error" role="alert"></p>
+    <div class="actions">
+      <button type="button" id="delete" class="text danger">削除</button>
+      <button type="button" class="text" data-close>やめる</button>
+      <button type="submit" class="primary">保存</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="settings" aria-labelledby="settings-title">
+  <form novalidate>
+    <h2 id="settings-title">設定</h2>
+    <label class="field"><span>1か月の目標額（空欄なら表示しない）</span><input name="goal" inputmode="numeric" autocomplete="off"></label>
+    <p id="goal-error" role="alert"></p>
+    <h3>バックアップ</h3>
+    <p class="sub">記録はこの端末のブラウザにだけ保存されます。閲覧データを消すと記録も消えるため、ときどき書き出してください。</p>
+    <div class="chips">
+      <button type="button" class="chip" id="export">書き出す</button>
+      <button type="button" class="chip" id="import">読み込む</button>
+      <input type="file" id="import-file" accept="application/json,.json" hidden>
+    </div>
+    <div class="actions">
+      <button type="button" class="text" data-close>閉じる</button>
+      <button type="submit" class="primary">保存</button>
+    </div>
+  </form>
+</dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>
